@@ -40,4 +40,4 @@ Waitlist rows are stored in the `waitlist` table. Export them from the [Supabase
 
 ## App Store links
 
-Edit `src/lib/appStore.ts` and set `APPLE_APP_STORE_ID` after App Store Connect submission. Android uses package `com.artiq.app`.
+iOS uses Apple ID `6758329160` (`Artiq Gallery`). Android uses package `com.artiq.app`. Edit `src/lib/appStore.ts` if those listings change.

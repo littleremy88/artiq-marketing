@@ -56,7 +56,7 @@ export default function Download() {
             </div>
 
             <p className="mt-10 text-sm text-ivory/45">
-              Waiting for launch?{" "}
+              Prefer email updates?{" "}
               <Link to="/waitlist" className="text-gold hover:text-gold-soft">
                 Join the waitlist
               </Link>
