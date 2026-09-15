@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getAndroidStoreUrl, getIosStoreUrl } from "@/lib/appStore";
 
@@ -31,20 +30,14 @@ export default function Download() {
             </p>
 
             <div className="mt-12 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
-              {iosUrl ? (
-                <a
-                  href={iosUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl bg-ivory px-8 py-4 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
-                >
-                  Download on the App Store
-                </a>
-              ) : (
-                <div className="rounded-xl border border-ivory/15 bg-charcoal-lift px-8 py-4 text-sm text-ivory/50">
-                  App Store — coming soon
-                </div>
-              )}
+              <a
+                href={iosUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl bg-ivory px-8 py-4 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+              >
+                Download on the App Store
+              </a>
               <a
                 href={androidUrl}
                 target="_blank"
@@ -54,13 +47,6 @@ export default function Download() {
                 Get it on Google Play
               </a>
             </div>
-
-            <p className="mt-10 text-sm text-ivory/45">
-              Prefer email updates?{" "}
-              <Link to="/waitlist" className="text-gold hover:text-gold-soft">
-                Join the waitlist
-              </Link>
-            </p>
           </motion.div>
         </div>
       </section>

@@ -29,14 +29,11 @@ export default function SiteHeader() {
           <NavLink to="/how-it-works" className={navLinkClass}>
             How it works
           </NavLink>
-          <NavLink to="/download" className={navLinkClass}>
-            Download
-          </NavLink>
           <NavLink
-            to="/waitlist"
+            to="/download"
             className="rounded-xl bg-ivory px-4 py-2 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
           >
-            Join waitlist
+            Download
           </NavLink>
         </nav>
 
@@ -67,9 +64,6 @@ export default function SiteHeader() {
             </NavLink>
             <NavLink to="/download" className={navLinkClass} onClick={() => setOpen(false)}>
               Download
-            </NavLink>
-            <NavLink to="/waitlist" className={navLinkClass} onClick={() => setOpen(false)}>
-              Join waitlist
             </NavLink>
           </nav>
         </div>

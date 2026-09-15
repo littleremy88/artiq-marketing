@@ -3,11 +3,8 @@ import { motion } from "framer-motion";
 import ArtBackground from "@/components/ArtBackground";
 import FeedScrollPreview from "@/components/FeedScrollPreview";
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
-import { formatWaitlistCount, useWaitlistCount } from "@/lib/waitlistCount";
 
 export default function Home() {
-  const { count } = useWaitlistCount();
-
   return (
     <>
       {/* Hero — brand + one line + CTA over GTA-style art wall */}
@@ -33,10 +30,10 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/waitlist"
+                to="/download"
                 className="rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
               >
-                Join waitlist
+                Get the app
               </Link>
               <Link
                 to="/how-it-works"
@@ -98,10 +95,10 @@ export default function Home() {
               how to use, so talent can find an audience without waiting for a gatekeeper.
             </p>
             <Link
-              to="/waitlist"
+              to="/download"
               className="mt-8 inline-flex rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
             >
-              Join the waitlist as an artist
+              Get the app as an artist
             </Link>
           </motion.div>
         </div>
@@ -176,32 +173,24 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center md:px-8 md:py-20">
           <div>
             <h2 className="font-display text-2xl font-semibold text-ivory md:text-3xl">
-              Be first when Artiq launches
+              Artiq is live
             </h2>
             <p className="mt-2 text-ivory/55">
-              Join the waitlist as an artist, buyer, or viewer — we’ll notify you.
+              Download the gallery and start discovering, collecting, and selling.
             </p>
-            {count !== null && (
-              <p className="mt-3 text-sm text-ivory/60">
-                <span className="font-display text-base font-semibold text-gold">
-                  {formatWaitlistCount(count)}
-                </span>{" "}
-                {count === 1 ? "person has" : "people have"} joined so far.
-              </p>
-            )}
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              to="/waitlist"
+              to="/download"
               className="rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
             >
-              Join waitlist
+              Download
             </Link>
             <Link
-              to="/download"
+              to="/how-it-works"
               className="rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
             >
-              Download
+              How it works
             </Link>
           </div>
         </div>
