@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { revealInitial } from "@/lib/reveal";
 import starryNight from "@/assets/classical/01-starry-night.jpg";
 import greatWave from "@/assets/classical/02-great-wave.jpg";
 import impression from "@/assets/classical/03-impression.jpg";
@@ -44,7 +45,7 @@ function ArtworkTile({
   return (
     <motion.div
       className="relative overflow-hidden bg-charcoal-deep"
-      initial={{ opacity: 0 }}
+      initial={revealInitial({ opacity: 0 })}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.2, delay: delay * 0.25 }}
     >

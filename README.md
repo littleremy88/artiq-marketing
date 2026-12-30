@@ -20,6 +20,15 @@ npm run dev
 
 Open the local URL (usually `http://localhost:5173`).
 
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The build type-checks, builds the client, then prerenders each public page to its own HTML file so titles, canonical tags and body text are present before JavaScript runs.
+
 ## Deploy + custom domain
 
 1. Push this repo to GitHub.

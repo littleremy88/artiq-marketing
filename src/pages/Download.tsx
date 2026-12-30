@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ANDROID_LIVE, getAndroidStoreUrl, getIosStoreUrl } from "@/lib/appStore";
+import { revealInitial } from "@/lib/reveal";
 
 export default function Download() {
   const iosUrl = getIosStoreUrl();
@@ -17,7 +18,7 @@ export default function Download() {
         />
         <div className="relative mx-auto max-w-3xl px-5 py-20 text-center md:px-8 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={revealInitial({ opacity: 0, y: 18 })}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >

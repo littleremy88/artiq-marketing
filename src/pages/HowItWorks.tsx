@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import art2 from "@/assets/artwork-2.jpg";
 import art3 from "@/assets/artwork-3.jpg";
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
+import { revealInitial } from "@/lib/reveal";
 
 const steps = [
   {
@@ -32,7 +33,7 @@ export default function HowItWorks() {
         />
         <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={revealInitial({ opacity: 0, y: 18 })}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
@@ -50,7 +51,7 @@ export default function HowItWorks() {
             {steps.map((step, i) => (
               <motion.div
                 key={step.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={revealInitial({ opacity: 0, y: 20 })}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}

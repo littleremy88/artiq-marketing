@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import ArtBackground from "@/components/ArtBackground";
 import FeedScrollPreview from "@/components/FeedScrollPreview";
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
+import { revealInitial } from "@/lib/reveal";
 
 export default function Home() {
   return (
@@ -13,7 +14,7 @@ export default function Home() {
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:justify-center md:px-8 md:pb-24 md:pt-32">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={revealInitial({ opacity: 0, y: 28 })}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl"
@@ -57,7 +58,7 @@ export default function Home() {
         />
         <div className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={revealInitial({ opacity: 0, y: 20 })}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
@@ -79,7 +80,7 @@ export default function Home() {
       <section className="border-t border-ivory/10 bg-charcoal">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={revealInitial({ opacity: 0, y: 20 })}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
@@ -108,7 +109,7 @@ export default function Home() {
       <section className="border-t border-ivory/10 bg-charcoal-deep">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-8 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={revealInitial({ opacity: 0, y: 20 })}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
@@ -123,7 +124,7 @@ export default function Home() {
             </p>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={revealInitial({ opacity: 0, y: 24 })}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -147,7 +148,7 @@ export default function Home() {
         />
         <div className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={revealInitial({ opacity: 0, y: 20 })}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
