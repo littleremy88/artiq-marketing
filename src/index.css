@@ -17,7 +17,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Bodoni Moda", Didot, Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
   background: #1c1c1a;
   color: #f3ebdd;
   -webkit-font-smoothing: antialiased;

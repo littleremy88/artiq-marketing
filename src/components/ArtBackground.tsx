@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
-import starryNight from "@/assets/classical/01-starry-night.jpg";
-import greatWave from "@/assets/classical/02-great-wave.jpg";
-import impression from "@/assets/classical/03-impression.jpg";
-import wanderer from "@/assets/classical/04-wanderer.jpg";
-import picasso from "@/assets/classical/05-picasso.jpg";
-import scroll from "@/assets/classical/06-scroll.jpg";
-import oxbow from "@/assets/classical/07-oxbow.jpg";
-import storm from "@/assets/classical/08-storm.jpg";
-import winter from "@/assets/classical/09-winter.jpg";
+import { revealInitial } from "@/lib/reveal";
+import starryNight from "@/assets/classical/01-starry-night.webp";
+import greatWave from "@/assets/classical/02-great-wave.webp";
+import impression from "@/assets/classical/03-impression.webp";
+import wanderer from "@/assets/classical/04-wanderer.webp";
+import pearl from "@/assets/classical/05-pearl.webp";
+import scroll from "@/assets/classical/06-scroll.webp";
+import oxbow from "@/assets/classical/07-oxbow.webp";
+import storm from "@/assets/classical/08-storm.webp";
+import winter from "@/assets/classical/09-winter.webp";
 
 /** Classical wall — same masterpiece set as the Artiq app splash */
 export const classicalArtworks = [
@@ -15,7 +16,7 @@ export const classicalArtworks = [
   { id: 2, name: "The Great Wave", url: greatWave },
   { id: 3, name: "Impression seascape", url: impression },
   { id: 4, name: "Wanderer", url: wanderer },
-  { id: 5, name: "Cubist portrait", url: picasso },
+  { id: 5, name: "Girl with a Pearl Earring", url: pearl },
   { id: 6, name: "Dead Sea Scrolls", url: scroll },
   { id: 7, name: "The Oxbow", url: oxbow },
   { id: 8, name: "Storm sky", url: storm },
@@ -44,7 +45,7 @@ function ArtworkTile({
   return (
     <motion.div
       className="relative overflow-hidden bg-charcoal-deep"
-      initial={{ opacity: 0 }}
+      initial={revealInitial({ opacity: 0 })}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.2, delay: delay * 0.25 }}
     >
