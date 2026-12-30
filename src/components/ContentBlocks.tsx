@@ -57,35 +57,38 @@ function BlockView({ block }: { block: Block }) {
       );
     case "table":
       return (
-        <div className="overflow-x-auto rounded-xl border border-ivory/10">
-          <table className="w-full min-w-[34rem] border-collapse text-left text-[15px]">
-            <thead>
-              <tr className="bg-charcoal-lift/60 text-ivory">
-                {block.head.map((cell) => (
-                  <th key={cell} scope="col" className="px-4 py-3 font-semibold">
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={row[0]} className="border-t border-ivory/10 align-top">
-                  {row.map((cell, index) =>
-                    index === 0 ? (
-                      <th key={index} scope="row" className="px-4 py-3 font-semibold text-ivory">
-                        <RichText text={cell} />
-                      </th>
-                    ) : (
-                      <td key={index} className="px-4 py-3">
-                        <RichText text={cell} />
-                      </td>
-                    )
-                  )}
+        <div>
+          <p className="mb-2 text-sm text-ivory/45 md:hidden">Swipe sideways to see every column.</p>
+          <div className="overflow-x-auto rounded-xl border border-ivory/10">
+            <table className="w-full min-w-[34rem] border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="bg-charcoal-lift/60 text-ivory">
+                  {block.head.map((cell) => (
+                    <th key={cell} scope="col" className="px-4 py-3 font-semibold">
+                      {cell}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr key={row[0]} className="border-t border-ivory/10 align-top">
+                    {row.map((cell, index) =>
+                      index === 0 ? (
+                        <th key={index} scope="row" className="px-4 py-3 font-semibold text-ivory">
+                          <RichText text={cell} />
+                        </th>
+                      ) : (
+                        <td key={index} className="px-4 py-3">
+                          <RichText text={cell} />
+                        </td>
+                      )
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       );
     case "callout":
