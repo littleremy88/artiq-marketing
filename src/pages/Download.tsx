@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { getAndroidStoreUrl, getIosStoreUrl } from "@/lib/appStore";
+import { ANDROID_LIVE, getAndroidStoreUrl, getIosStoreUrl } from "@/lib/appStore";
 
 export default function Download() {
   const iosUrl = getIosStoreUrl();
@@ -38,14 +38,16 @@ export default function Download() {
               >
                 Download on the App Store
               </a>
-              <a
-                href={androidUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl border border-ivory/25 px-8 py-4 text-sm font-semibold text-ivory transition hover:border-ivory/50"
-              >
-                Get it on Google Play
-              </a>
+              {ANDROID_LIVE && androidUrl ? (
+                <a
+                  href={androidUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl border border-ivory/25 px-8 py-4 text-sm font-semibold text-ivory transition hover:border-ivory/50"
+                >
+                  Get it on Google Play
+                </a>
+              ) : null}
             </div>
           </motion.div>
         </div>
