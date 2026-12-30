@@ -14,19 +14,19 @@ export default function NotFound() {
         <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <Link
             to="/"
-            className="rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
           >
             Home
           </Link>
           <Link
-            to="/sell-art-online"
-            className="rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
+            to="/how-it-works"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
           >
-            Sell art online
+            How it works
           </Link>
           <Link
             to="/download"
-            className="rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
           >
             Download
           </Link>

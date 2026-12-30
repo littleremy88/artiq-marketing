@@ -182,7 +182,7 @@ export default function Privacy() {
         <h1 className="font-display text-4xl font-semibold tracking-wide text-ivory md:text-5xl">
           Privacy Policy
         </h1>
-        <p className="mt-3 text-sm text-ivory/45">Last updated: September 2026</p>
+        <p className="mt-3 text-base text-ivory/45">Last updated: September 2026</p>
 
         <div className="mt-12 space-y-10">
           {sections.map((section) => (

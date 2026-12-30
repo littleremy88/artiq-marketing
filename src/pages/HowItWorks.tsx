@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import art2 from "@/assets/artwork-2.jpg";
 import art3 from "@/assets/artwork-3.jpg";
+import GetAppLink from "@/components/GetAppLink";
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
 import { revealInitial } from "@/lib/reveal";
 
@@ -62,7 +62,7 @@ export default function HowItWorks() {
                 <h2 className="mt-3 font-display text-2xl font-semibold text-ivory">
                   {step.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ivory/55 md:text-base">
+                <p className="mt-3 text-base leading-relaxed text-ivory/55">
                   {step.body}
                 </p>
               </motion.div>
@@ -95,12 +95,13 @@ export default function HowItWorks() {
               Set a price or run an auction. Artiq takes {PLATFORM_FEE_PERCENT}% so you
               keep more of every sale, with payouts through Stripe Connect in the app.
             </p>
-            <Link
-              to="/download"
-              className="mt-8 inline-flex rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+            <GetAppLink
+              button="how-it-works-get-the-app"
+              page="/how-it-works"
+              className="mt-8 inline-flex min-h-11 items-center rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
             >
               Get the app
-            </Link>
+            </GetAppLink>
           </div>
         </div>
       </section>

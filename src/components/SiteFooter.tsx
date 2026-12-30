@@ -19,7 +19,7 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer me"
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-xl border border-ivory/15 text-ivory/60 transition hover:border-ivory/40 hover:text-ivory"
+      className="flex h-11 w-11 items-center justify-center rounded-xl border border-ivory/15 text-ivory/60 transition hover:border-ivory/40 hover:text-ivory"
     >
       {children}
     </a>
@@ -68,22 +68,22 @@ export default function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
         <div>
           <p className="font-display text-xl font-semibold tracking-wide text-ivory">Artiq</p>
-          <p className="mt-1 text-sm text-ivory/50">Discover & collect art.</p>
+          <p className="mt-1 text-base text-ivory/50">Discover & collect art.</p>
         </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ivory/55">
-          <Link to="/how-it-works" className="hover:text-ivory">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-base text-ivory/55">
+          <Link to="/how-it-works" className="inline-flex min-h-11 items-center hover:text-ivory">
             How it works
           </Link>
-          <Link to="/download" className="hover:text-ivory">
+          <Link to="/download" className="inline-flex min-h-11 items-center hover:text-ivory">
             Download
           </Link>
-          <Link to="/privacy" className="hover:text-ivory">
+          <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-ivory">
             Privacy
           </Link>
-          <Link to="/terms" className="hover:text-ivory">
+          <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-ivory">
             Terms
           </Link>
-          <a href="mailto:artiqcali@gmail.com" className="hover:text-ivory">
+          <a href="mailto:artiqcali@gmail.com" className="inline-flex min-h-11 items-center hover:text-ivory">
             Support
           </a>
         </nav>

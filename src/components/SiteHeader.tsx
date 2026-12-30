@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `text-sm tracking-wide transition-colors ${
+  `inline-flex min-h-11 items-center text-sm tracking-wide transition-colors ${
     isActive ? "text-ivory" : "text-ivory/55 hover:text-ivory"
   }`;
 
@@ -12,7 +12,7 @@ export default function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-40">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-        <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Link to="/" className="flex min-h-11 items-center gap-2.5" onClick={() => setOpen(false)}>
           <img
             src="/icon-192.png"
             alt=""
@@ -31,7 +31,7 @@ export default function SiteHeader() {
           </NavLink>
           <NavLink
             to="/download"
-            className="rounded-xl bg-ivory px-4 py-2 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+            className="inline-flex min-h-11 items-center rounded-xl bg-ivory px-4 py-2 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
           >
             Download
           </NavLink>
@@ -39,7 +39,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-ivory md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-ivory md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >

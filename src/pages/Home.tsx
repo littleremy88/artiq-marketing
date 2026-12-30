@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ArtBackground from "@/components/ArtBackground";
 import FeedScrollPreview from "@/components/FeedScrollPreview";
+import GetAppLink from "@/components/GetAppLink";
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
 import { revealInitial } from "@/lib/reveal";
 
@@ -23,24 +24,25 @@ export default function Home() {
               Artiq
             </p>
             <h1 className="mt-4 font-display text-2xl font-medium leading-snug text-ivory/90 sm:text-3xl">
-              Discover & collect art in a scrolling gallery.
+              The online art marketplace you scroll like a feed
             </h1>
             <p className="mt-4 max-w-md text-base leading-relaxed text-ivory/65 sm:text-lg">
-              Follow artists, find works that resonate, and collect pieces you love —
-              all in one place.
+              Discover original art, follow artists and collect pieces you love.
+              Selling? Artiq takes just {PLATFORM_FEE_PERCENT}% when your art sells.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/download"
-                className="rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+              <GetAppLink
+                button="hero-get-the-app"
+                page="/"
+                className="inline-flex min-h-11 items-center rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
               >
                 Get the app
-              </Link>
+              </GetAppLink>
               <Link
                 to="/how-it-works"
-                className="rounded-xl border border-ivory/25 bg-charcoal/40 px-6 py-3.5 text-sm font-semibold text-ivory backdrop-blur transition hover:border-ivory/50"
+                className="inline-flex min-h-11 items-center rounded-xl border border-ivory/25 bg-charcoal/40 px-6 py-3.5 text-sm font-semibold text-ivory backdrop-blur transition hover:border-ivory/50"
               >
-                How it works
+                Sell your art
               </Link>
             </div>
           </motion.div>
@@ -95,12 +97,13 @@ export default function Home() {
               voices. Artiq puts your art in a scrolling feed collectors already know
               how to use, so talent can find an audience without waiting for a gatekeeper.
             </p>
-            <Link
-              to="/download"
-              className="mt-8 inline-flex rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+            <GetAppLink
+              button="artist-get-the-app"
+              page="/"
+              className="mt-8 inline-flex min-h-11 items-center rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
             >
               Get the app as an artist
-            </Link>
+            </GetAppLink>
           </motion.div>
         </div>
       </section>
@@ -130,7 +133,7 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.1 }}
           >
             <FeedScrollPreview />
-            <p className="mt-6 text-center text-sm text-ivory/45">
+            <p className="mt-6 text-center text-base text-ivory/45">
               The Artiq feed — art first, every swipe.
             </p>
           </motion.div>
@@ -181,15 +184,16 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              to="/download"
-              className="rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
+            <GetAppLink
+              button="cta-download"
+              page="/"
+              className="inline-flex min-h-11 items-center rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-charcoal transition hover:bg-gold-soft"
             >
               Download
-            </Link>
+            </GetAppLink>
             <Link
               to="/how-it-works"
-              className="rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
+              className="inline-flex min-h-11 items-center rounded-xl border border-ivory/25 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:border-ivory/50"
             >
               How it works
             </Link>
