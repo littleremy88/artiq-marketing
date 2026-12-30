@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { getAndroidStoreUrl, getIosStoreUrl } from "@/lib/appStore";
+import { ANDROID_LIVE, getAndroidStoreUrl, getIosStoreUrl } from "@/lib/appStore";
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
 import Seo from "@/seo/Seo";
 
@@ -99,14 +99,16 @@ export default function Download() {
               >
                 Download on the App Store
               </a>
-              <a
-                href={androidUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl border border-ivory/25 px-8 py-4 text-sm font-semibold text-ivory transition hover:border-ivory/50"
-              >
-                Get it on Google Play
-              </a>
+              {ANDROID_LIVE && androidUrl ? (
+                <a
+                  href={androidUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl border border-ivory/25 px-8 py-4 text-sm font-semibold text-ivory transition hover:border-ivory/50"
+                >
+                  Get it on Google Play
+                </a>
+              ) : null}
             </div>
           </motion.div>
         </div>
