@@ -1,3 +1,5 @@
+import Seo from "@/seo/Seo";
+
 const sections: { title: string; body: React.ReactNode }[] = [
   {
     title: "Your Privacy Matters",
@@ -178,6 +180,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
 export default function Privacy() {
   return (
     <div className="pt-24">
+      <Seo
+        title="Privacy Policy | Artiq"
+        description="How Artiq collects, uses and protects your personal information."
+        path="/privacy"
+      />
       <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
         <h1 className="font-display text-4xl font-semibold tracking-wide text-ivory md:text-5xl">
           Privacy Policy

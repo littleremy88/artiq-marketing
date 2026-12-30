@@ -43,3 +43,32 @@ a {
 #root {
   min-height: 100vh;
 }
+
+/* Printable sheets (the certificate template) are rendered outside #root and shown only on paper. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body.has-print-sheet {
+    min-height: 0;
+    background: #fff;
+  }
+
+  body.has-print-sheet #root {
+    display: none;
+  }
+
+  .print-sheet {
+    display: block;
+  }
+
+  .certificate-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 0.6in;
+  }
+}

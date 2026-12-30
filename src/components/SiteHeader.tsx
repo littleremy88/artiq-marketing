@@ -26,6 +26,12 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
+          <NavLink to="/sell-art-online" className={navLinkClass}>
+            Sell art
+          </NavLink>
+          <NavLink to="/guides" className={navLinkClass}>
+            Guides
+          </NavLink>
           <NavLink to="/how-it-works" className={navLinkClass}>
             How it works
           </NavLink>
@@ -59,6 +65,12 @@ export default function SiteHeader() {
       {open && (
         <div className="border-t border-ivory/10 bg-charcoal/95 px-5 py-4 backdrop-blur md:hidden">
           <nav className="flex flex-col gap-4">
+            <NavLink to="/sell-art-online" className={navLinkClass} onClick={() => setOpen(false)}>
+              Sell art
+            </NavLink>
+            <NavLink to="/guides" className={navLinkClass} onClick={() => setOpen(false)}>
+              Guides
+            </NavLink>
             <NavLink to="/how-it-works" className={navLinkClass} onClick={() => setOpen(false)}>
               How it works
             </NavLink>

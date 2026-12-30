@@ -1,4 +1,5 @@
 import { PLATFORM_FEE_PERCENT } from "@/lib/fees";
+import Seo from "@/seo/Seo";
 
 const sections: { title: string; body: React.ReactNode }[] = [
   {
@@ -133,6 +134,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
 export default function Terms() {
   return (
     <div className="pt-24">
+      <Seo
+        title="Terms of Service | Artiq"
+        description="The terms that govern buying and selling art on Artiq, including fees, payments and content guidelines."
+        path="/terms"
+      />
       <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
         <h1 className="font-display text-4xl font-semibold tracking-wide text-ivory md:text-5xl">
           Terms of Service
