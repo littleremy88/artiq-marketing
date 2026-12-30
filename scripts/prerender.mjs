@@ -28,3 +28,20 @@ const notFoundHtml = renderPage("/this-page-does-not-exist", template).replace(
 );
 writeFileSync(join(dist, "404.html"), notFoundHtml);
 console.log("prerendered 404 -> dist/404.html");
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pageSeo
+  .map((page) => {
+    const loc =
+      page.path === "/"
+        ? "https://artiqstore.com/"
+        : `https://artiqstore.com${page.path}`;
+    const priority = page.path === "/" ? "1.0" : page.path === "/privacy" || page.path === "/terms" ? "0.3" : "0.8";
+    return `  <url>\n    <loc>${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`;
+  })
+  .join("\n")}
+</urlset>
+`;
+writeFileSync(join(dist, "sitemap.xml"), sitemap);
+console.log(`wrote sitemap.xml with ${pageSeo.length} pages`);
