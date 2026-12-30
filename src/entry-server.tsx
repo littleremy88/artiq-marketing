@@ -3,9 +3,9 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { AppRoutes } from "@/App";
 import { applySeoToHtml } from "@/seo/renderHead";
-import { getPageSeo, pageSeo } from "@/seo/pages";
+import { getPageSeo, notFoundSeo, pageSeo } from "@/seo/pages";
 
-export { pageSeo };
+export { notFoundSeo, pageSeo };
 
 export function render(path: string): string {
   return renderToString(

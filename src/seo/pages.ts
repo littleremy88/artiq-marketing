@@ -41,9 +41,15 @@ export const pageSeo: PageSeo[] = [
   },
 ];
 
+export const notFoundSeo: PageSeo = {
+  path: "/404",
+  title: "Page not found | Artiq",
+  description: "That address is not a page on Artiq. Go home, sell art online, or download the app.",
+};
+
 const byPath = new Map(pageSeo.map((page) => [page.path, page]));
 
 export const getPageSeo = (pathname: string): PageSeo => {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
-  return byPath.get(path) ?? pageSeo[0];
+  return byPath.get(path) ?? notFoundSeo;
 };
