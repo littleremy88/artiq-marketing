@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { artistPages, guidePages, sellPages } from "@/content";
+import type { ContentPage } from "@/content/types";
 
 const INSTAGRAM_URL = "https://www.instagram.com/artiqapp/";
 const TIKTOK_URL = "https://www.tiktok.com/@artiq.daily";
@@ -62,9 +64,55 @@ function TikTokIcon() {
   );
 }
 
+function LinkColumn({
+  heading,
+  pages,
+  more,
+}: {
+  heading: string;
+  pages: ContentPage[];
+  more?: { to: string; label: string };
+}) {
+  return (
+    <div>
+      <p className="text-xs uppercase tracking-[0.2em] text-ivory/40">{heading}</p>
+      <ul className="m-0 mt-4 list-none space-y-2.5 p-0 text-sm text-ivory/55">
+        {pages.map((page) => (
+          <li key={page.path}>
+            <Link to={page.path} className="hover:text-ivory">
+              {page.label}
+            </Link>
+          </li>
+        ))}
+        {more && (
+          <li>
+            <Link to={more.to} className="text-gold/80 hover:text-gold">
+              {more.label}
+            </Link>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+const FOOTER_GUIDE_COUNT = 6;
+
 export default function SiteFooter() {
   return (
     <footer className="border-t border-ivory/10 bg-charcoal-deep">
+      <nav
+        aria-label="Resources for artists"
+        className="mx-auto grid max-w-6xl gap-10 border-b border-ivory/10 px-5 py-12 sm:grid-cols-3 md:px-8"
+      >
+        <LinkColumn heading="Sell on Artiq" pages={sellPages} />
+        <LinkColumn
+          heading="Guides"
+          pages={guidePages.slice(0, FOOTER_GUIDE_COUNT)}
+          more={{ to: "/guides", label: "All guides" }}
+        />
+        <LinkColumn heading="For artists" pages={artistPages} />
+      </nav>
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
         <div>
           <p className="font-display text-xl font-semibold tracking-wide text-ivory">Artiq</p>
@@ -96,7 +144,10 @@ export default function SiteFooter() {
           </SocialLink>
         </div>
       </div>
-      <div className="border-t border-ivory/5 px-5 py-4 text-center text-xs text-ivory/35 md:px-8">
+      <div
+        className="border-t border-ivory/5 px-5 py-4 text-center text-xs text-ivory/35 md:px-8"
+        suppressHydrationWarning
+      >
         © {new Date().getFullYear()} Artiq. All rights reserved.
       </div>
     </footer>
